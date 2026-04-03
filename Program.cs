@@ -1,14 +1,24 @@
-﻿class Program
+﻿// Interface
+interface IAnimal 
+{
+    void animalSound(); // interface method (does not have a body)
+}
+
+// Pig "implements" the IAnimal interface
+class Cow : IAnimal 
+{
+    public void animalSound() 
+    {
+        // The body of animalSound() is provided here
+        Console.WriteLine("The pig says: mor mor");
+    }
+}
+class Program
 {
     static void Main(string[] args)
     {
-        // Create a myCar object
-        Car myCar = new Car();
-
-        // Call the honk() method (From the Vehicle class) on the myCar object
-        myCar.honk();
-
-        // Display the value of the brand field (from the Vehicle class) and the value of the modelName from the Car class
-        Console.WriteLine(myCar.brand + " " + myCar.modelName);
+        Cow myCow = new Cow(); // Create a Pig object
+        myCow.animalSound();  // Call the abstract method
+        // myPig.sleep();  // Call the regular method
     }
 }
